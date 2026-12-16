@@ -1,0 +1,24 @@
+name: azure_kinect
+version: 0.1.0
+description: Microsoft Azure Kinect depth camera, published as ROS 2 topics from a Docker container.
+author: Thomas Duvinage
+repository: https://github.com/isri-aist/azure-kinect-container
+
+connection_type: usb
+
+supported_ids:
+  - ["045e", "097c"]
+
+runtime_type: docker
+docker_image: ghcr.io/isri-aist/azure-kinect-container:humble
+
+requires_devices:
+  - /dev/bus/usb
+requires_network: true
+requires_privileged: true
+requires_ipc_host: true
+volumes:
+  - /dev:/dev
+env:
+  ROS_DOMAIN_ID: "10"
+  RMW_IMPLEMENTATION: rmw_cyclonedds_cpp

@@ -85,3 +85,14 @@ You can set your Zenoh config in the zenoh folder. If you want to switch from on
 #### Useful links
 
 https://medium.com/@asandy520/how-to-use-python-to-run-kinect-azure-dk-on-ubuntu-22-04-7c323442c84b
+
+## CamHub
+
+This repository is also a [CamHub](https://github.com/ThomasDuvinage/camhub) camera plugin: [manifest.yaml](manifest.yaml) describes the container, so the supervisor starts it when an Azure Kinect is plugged in and removes it on unplug.
+
+```bash
+cargo run -p camhub-cli -- add azure_kinect  
+cargo run -- list # check the Kinect's vendor/product ID match the manifest
+```
+
+Until it is listed, copy the rule from [manifest.yaml](manifest.yaml) into camhub's `config/cameras.yaml` by hand. Listing it in the registry follows the [registry steps](https://github.com/ThomasDuvinage/camhub/tree/main/registry): the manifest `version` must match a release tag and the image must be public.
