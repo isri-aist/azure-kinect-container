@@ -1,0 +1,22 @@
+name: camhub-release
+on:
+  push:
+    tags: ["v*.*.*"]
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ThomasDuvinage/camhub/actions/validate-plugin@v1
+        with:
+          build: "false"
+      - uses: docker/setup-buildx-action@v3
+      - id: image
+        # The image is built by the devcontainer workflow; pin whatever :humble points to now.
+        run: |
+          digest=$(docker buildx imagetools inspect ghcr.io/isri-aist/azure-kinect-container:humble --format '{{.Manifest.Digest}}')
+          echo "name=ghcr.io/isri-aist/azure-kinect-container@${digest}" >> "$GITHUB_OUTPUT"
+      - uses: ThomasDuvinage/camhub/actions/submit-plugin@v1
+        with:
+          image: ${{ steps.image.outputs.name }}
